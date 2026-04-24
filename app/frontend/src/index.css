@@ -1,0 +1,81 @@
+@import url('https://fonts.googleapis.com/css2?family=Chivo:wght@300;400;700;900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --background: 0 0% 100%;
+        --foreground: 220 39% 11%;
+        --card: 0 0% 100%;
+        --card-foreground: 220 39% 11%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 220 39% 11%;
+        --primary: 221 83% 53%;
+        --primary-foreground: 0 0% 100%;
+        --secondary: 210 40% 96%;
+        --secondary-foreground: 222 47% 11%;
+        --muted: 210 40% 96%;
+        --muted-foreground: 215 16% 47%;
+        --accent: 210 40% 96%;
+        --accent-foreground: 222 47% 11%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 100%;
+        --warning: 45 93% 47%;
+        --warning-foreground: 0 0% 100%;
+        --success: 142 71% 45%;
+        --success-foreground: 0 0% 100%;
+        --border: 214 32% 91%;
+        --input: 214 32% 91%;
+        --ring: 221 83% 53%;
+        --chart-1: 221 83% 53%;
+        --chart-2: 142 71% 45%;
+        --chart-3: 45 93% 47%;
+        --chart-4: 0 84% 60%;
+        --chart-5: 220 39% 11%;
+        --radius: 0rem;
+    }
+}
+
+@layer base {
+    * { @apply border-slate-200; }
+    html, body {
+        margin: 0;
+        background: hsl(var(--background));
+        color: hsl(var(--foreground));
+        font-family: 'IBM Plex Sans', system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+    h1, h2, h3, h4 {
+        font-family: 'Chivo', sans-serif;
+        letter-spacing: -0.02em;
+    }
+    .font-mono, code, kbd, pre, samp {
+        font-family: 'IBM Plex Mono', monospace;
+    }
+    ::selection {
+        background: hsl(var(--primary));
+        color: hsl(var(--primary-foreground));
+    }
+}
+
+@layer components {
+    .tile { @apply bg-white border border-slate-200 transition-all duration-200; }
+    .tile-hover { @apply hover:-translate-y-1 hover:border-slate-900; }
+    .label-xs { @apply text-[10px] tracking-[0.2em] uppercase font-bold text-slate-500; }
+    .divider-dotted {
+        background-image: linear-gradient(to right, hsl(var(--border)) 50%, transparent 0%);
+        background-size: 8px 1px;
+        background-repeat: repeat-x;
+        height: 1px;
+    }
+    .stripe {
+        background-image: repeating-linear-gradient(135deg, hsl(var(--border)) 0 1px, transparent 1px 8px);
+    }
+}
+
+@layer base {
+    [data-debug-wrapper="true"] { display: contents !important; }
+}
